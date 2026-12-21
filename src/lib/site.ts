@@ -10,12 +10,15 @@
  *   /docs/deployment      -> https://docs.anoneurx.com/deployment
  *   /support              -> https://support.anoneurx.com/
  *   /reportbug/blackwall  -> https://feedback.anoneurx.com/blackwall
+ *   /internships          -> https://careers.anoneurx.com/internships
+ *   /checkout             -> https://magic.anoneurx.com/
  *   /privacy              -> https://anoneurx.com/en-us/privacy
  *
- * The same file is used in the website and in the anoneurx-opensource, -university, -blackwall,
- * -docs, -support and -feedback repos. Only CURRENT_SITE differs.
+ * The same file is used in the website and in every anoneurx-<site> repo. Only CURRENT_SITE differs.
  */
-export type SiteId = "main" | "opensource" | "university" | "blackwall" | "docs" | "support" | "feedback";
+export type SiteId =
+  | "main" | "opensource" | "university" | "blackwall" | "docs" | "support" | "feedback"
+  | "benchmark" | "careers" | "lab" | "research" | "blogs" | "magic" | "aegis" | "astra";
 
 export const CURRENT_SITE = "docs" as SiteId;
 
@@ -27,6 +30,14 @@ export const ORIGINS: Record<SiteId, string> = {
   docs: "https://docs.anoneurx.com",
   support: "https://support.anoneurx.com",
   feedback: "https://feedback.anoneurx.com",
+  benchmark: "https://benchmark.anoneurx.com",
+  careers: "https://careers.anoneurx.com",
+  lab: "https://lab.anoneurx.com",
+  research: "https://research.anoneurx.com",
+  blogs: "https://blogs.anoneurx.com",
+  magic: "https://magic.anoneurx.com",
+  aegis: "https://aegis.anoneurx.com",
+  astra: "https://astra.anoneurx.com",
 };
 
 /** App path of each site's front page. */
@@ -37,6 +48,14 @@ const BASE: Record<Exclude<SiteId, "main">, string> = {
   docs: "/docs",
   support: "/support",
   feedback: "/reportbug",
+  benchmark: "/benchmark",
+  careers: "/careers",
+  lab: "/lab",
+  research: "/research",
+  blogs: "/blogs",
+  magic: "/checkout",
+  aegis: "/aegis",
+  astra: "/astra",
 };
 
 /** This site's own address, used for its images and canonical URLs. */
@@ -52,21 +71,38 @@ const under = (path: string, prefix: string) => path === prefix || path.startsWi
 
 /** Every site has these; they lead to auth.anoneurx.com and come back to the same site. */
 const SHARED = ["/auth", "/login", "/signup"];
-/** Sections that sit next to /university but keep their own name on university.anoneurx.com. */
-const UNIVERSITY_SECTIONS = ["/courses", "/faculty", "/intern"];
+/** Other sections of a site. They keep their own name there: careers.anoneurx.com/internships. */
+const SECTIONS: Partial<Record<SiteId, string[]>> = {
+  university: ["/courses", "/faculty", "/intern"],
+  careers: [
+    "/internships", "/internship-apply", "/hackathon", "/collaboration", "/opportunities",
+    "/other-opportunities", "/partnership-inquiry", "/investment-opportunities",
+  ],
+  research: ["/read", "/view-in-journal", "/strategic-kpis", "/share", "/read-paper"],
+  blogs: ["/blog"],
+};
+/** App paths whose address doesn't follow the rules above. */
+const SPECIAL: { app: string; site: SiteId; url: string }[] = [
+  { app: "/docs/blackwall", site: "blackwall", url: "/docs" },
+  { app: "/careers/hackathon", site: "careers", url: "/hackathon/events" },
+  { app: "/careers/hackathon/apply", site: "careers", url: "/hackathon/apply" },
+];
 /** These look like they belong to a section but stay on the website. */
 const MAIN_ONLY = ["/intern/verify"];
 
 const trim = (path: string) => path.replace(/\/+$/, "") || "/";
+
+const inSection = (site: SiteId, path: string) => (SECTIONS[site] ?? []).some((s) => under(path, s));
 
 /** The site an app path belongs to. */
 export const siteOf = (appPath: string): SiteId => {
   const path = trim(appPath);
   if (SHARED.includes(path)) return CURRENT_SITE;
   if (MAIN_ONLY.includes(path)) return "main";
-  if (path === "/docs/blackwall") return "blackwall";
-  if (UNIVERSITY_SECTIONS.some((s) => under(path, s))) return "university";
-  return (Object.keys(BASE) as (keyof typeof BASE)[]).find((site) => under(path, BASE[site])) ?? "main";
+  const special = SPECIAL.find((s) => s.app === path);
+  if (special) return special.site;
+  const sites = Object.keys(BASE) as (keyof typeof BASE)[];
+  return sites.find((site) => under(path, BASE[site]) || inSection(site, path)) ?? "main";
 };
 
 /** App path -> path in the address bar of the site it belongs to. */
@@ -75,7 +111,8 @@ export const toUrlPath = (appPath: string): string => {
   const site = siteOf(path);
   if (site === "main") return path === "/" ? `${LOCALE_PREFIX}/` : `${LOCALE_PREFIX}${path}`;
   if (SHARED.includes(path)) return path;
-  if (path === "/docs/blackwall") return "/docs";
+  const special = SPECIAL.find((s) => s.app === path);
+  if (special) return special.url;
   return under(path, BASE[site]) ? path.slice(BASE[site].length) || "/" : path;
 };
 
@@ -85,8 +122,9 @@ export const toAppPath = (urlPath: string): string => {
   const site = CURRENT_SITE;
   if (site === "main") return under(path, LOCALE_PREFIX) ? path.slice(LOCALE_PREFIX.length) || "/" : path;
   if (SHARED.includes(path)) return path;
-  if (site === "blackwall" && path === "/docs") return "/docs/blackwall";
-  if (site === "university" && UNIVERSITY_SECTIONS.some((s) => under(path, s))) return path;
+  const special = SPECIAL.find((s) => s.site === site && s.url === path);
+  if (special) return special.app;
+  if (inSection(site, path)) return path;
   return path === "/" ? BASE[site] : `${BASE[site]}${path}`;
 };
 

@@ -6,7 +6,7 @@ import { SITE, canonicalUrl } from "@/lib/site";
 const BRAND = "ANONEURX";
 
 /** 1200x630 social card used whenever a page does not supply its own. */
-const DEFAULT_OG_IMAGE = "/og-images/og-home.png";
+const DEFAULT_OG_IMAGE = "/og-images/og-docs.png";
 
 interface SEOProps {
   /** Page label, e.g. "LYNX". The section prefix is added automatically. */
