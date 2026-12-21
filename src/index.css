@@ -1,0 +1,712 @@
+@import url('https://fonts.cdnfonts.com/css/anurati');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted-hsl: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border-hsl: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* ============================================================
+       Cloud Connect design tokens (Blacklink console).
+       Auto follow the OS via prefers-color-scheme — no manual toggle.
+       ============================================================ */
+    --cc-bg: #f6f8fa;
+    --cc-surface: #ffffff;
+    --cc-surface-2: #f9fafb;
+    --cc-surface-hover: #f1f5f9;
+    --cc-border: #e2e8f0;
+    --cc-border-strong: #cbd5e1;
+    --cc-text: #111827;
+    --cc-text-2: #475569;
+    --cc-muted: #64748b;
+    --cc-muted-2: #94a3b8;
+    --cc-accent: #0ea5e9;
+    --cc-accent-strong: #0284c7;
+    --cc-accent-soft: rgba(14, 165, 233, 0.1);
+    --cc-accent-border: rgba(14, 165, 233, 0.45);
+    --cc-success: #10b981;
+    --cc-warning: #f59e0b;
+    --cc-danger: #ef4444;
+    --cc-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --cc-bg: #0b0f14;
+      --cc-surface: #111820;
+      --cc-surface-2: #151c24;
+      --cc-surface-hover: #1a232d;
+      --cc-border: #26313d;
+      --cc-border-strong: #334155;
+      --cc-text: #f1f5f9;
+      --cc-text-2: #cbd5e1;
+      --cc-muted: #94a3b8;
+      --cc-muted-2: #64748b;
+      --cc-accent: #22d3ee;
+      --cc-accent-strong: #67e8f9;
+      --cc-accent-soft: rgba(34, 211, 238, 0.1);
+      --cc-accent-border: rgba(34, 211, 238, 0.4);
+      --cc-success: #34d399;
+      --cc-warning: #fbbf24;
+      --cc-danger: #f87171;
+      --cc-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  /* Visible keyboard focus. `focus-visible` keeps the ring off mouse clicks
+     while guaranteeing a high-contrast indicator for keyboard users, which
+     the default UA outline often fails to provide on the dark surfaces. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Windows High Contrast / forced-colors mode: outline is the only reliable
+     signal left once background colors are stripped by the OS. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* ============================================================
+     Premium Minimalist (Light) Theme
+     Applied via body.theme-light — used on all non-dark routes.
+     Inspired by Apple Developer / Linear / Vercel / Stripe.
+     ============================================================ */
+  body.theme-light {
+    background-color: #FAFAFA;
+    background-image: radial-gradient(rgba(0,0,0,0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: #0A0A0A;
+  }
+  body.theme-light h1,
+  body.theme-light h2,
+  body.theme-light h3,
+  body.theme-light h4,
+  body.theme-light h5,
+  body.theme-light h6 { color: #0A0A0A; }
+  body.theme-light p,
+  body.theme-light span,
+  body.theme-light div,
+  body.theme-light li { color: #1f2937; }
+  body.theme-light a { color: #0A0A0A; }
+
+  html {
+    overflow-x: hidden;
+    /* clip (not hidden) so html/body don't become scroll containers, which breaks position: sticky */
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html, body {
+    overflow-x: hidden;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100vw;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  
+  h1 {
+    font-size: 2.25rem;
+    line-height: 1.15;
+    font-weight: 700;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    color: #ffffff;
+  }
+
+  h2 {
+    font-size: 1.875rem;
+    line-height: 1.25;
+    font-weight: 600;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    color: #ffffff;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.35;
+    font-weight: 600;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    color: #ffffff;
+  }
+
+  h4 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 600;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    color: #ffffff;
+  }
+
+  h5 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 500;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    color: #ffffff;
+  }
+
+  h6 {
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 500;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    color: #ffffff;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* Brand text - Anurati font for ᴀɴᴏɴᴇᴜʀx */
+  .font-brand {
+    font-family: 'Anurati', sans-serif;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 640px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.625rem; }
+    h4 { font-size: 1.375rem; }
+  }
+
+  @media (min-width: 1024px) {
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2.25rem; }
+    h3 { font-size: 1.875rem; }
+    h4 { font-size: 1.5rem; }
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #1d4ed8, #1e40af);
+  }
+
+  /* Prevent horizontal overflow */
+  .container, .container-fluid {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Responsive images */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Responsive text */
+  p, span, div {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    color: #e5e7eb;
+  }
+
+  /* Light-themed sections (e.g. Black Link in light mode): take the text colour from the
+     container instead of the site-wide light grey above. Tailwind text-* classes still win. */
+  .bl-light :where(p, span, div, h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+  }
+}
+
+@layer utilities {
+  /* Mobile-first responsive utilities */
+  .container-responsive {
+    width: 100%;
+    max-width: 100vw;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @screen sm {
+    .container-responsive {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @screen lg {
+    .container-responsive {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1200px;
+    }
+  }
+
+  @screen xl {
+    .container-responsive {
+      max-width: 1400px;
+    }
+  }
+
+  /* Professional gradients for dark theme */
+  .gradient-primary {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+  }
+  
+  .gradient-secondary {
+    background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 50%, #f87171 100%);
+  }
+  
+  .gradient-neutral {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%);
+  }
+  
+  /* Glass morphism effects for dark theme */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+  
+  .glass-dark {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Animations and Keyframes */
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 1s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .animate-slide-up,
+    .animate-scale-in,
+    .animate-float,
+    .animate-pulse-glow {
+      animation: none !important;
+    }
+  }
+
+  @keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* Professional card styles for dark theme */
+  .card-professional {
+    @apply glass-card rounded-2xl p-3 sm:p-4 md:p-6 lg:p-8 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2;
+    color: #ffffff;
+  }
+  
+  .card-feature {
+    @apply glass-card rounded-xl p-3 sm:p-4 md:p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+    color: #ffffff;
+  }
+  
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-2 sm:py-3 md:py-4 px-3 sm:px-4 md:px-6 lg:px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm sm:text-base;
+  }
+  
+  .btn-secondary {
+    @apply bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-semibold py-2 sm:py-3 md:py-4 px-3 sm:px-4 md:px-6 lg:px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm sm:text-base;
+  }
+  
+  .btn-outline {
+    @apply bg-transparent border-2 border-blue-600 text-blue-400 hover:bg-blue-600 hover:text-white font-semibold py-2 sm:py-3 md:py-4 px-3 sm:px-4 md:px-6 lg:px-8 rounded-xl transition-all duration-300 text-sm sm:text-base;
+  }
+  
+  .btn-glass {
+    @apply glass text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 font-semibold py-2 sm:py-3 md:py-4 px-3 sm:px-4 md:px-6 lg:px-8 rounded-xl transition-all duration-300 text-sm sm:text-base;
+  }
+  
+  /* Section Styles */
+  .section-padding {
+    @apply py-8 sm:py-12 md:py-16 lg:py-20 px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Text Gradients */
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-400 via-purple-400 to-blue-600 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-secondary {
+    @apply bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-600 bg-clip-text text-transparent;
+  }
+  
+  /* Background Patterns */
+  .hero-pattern {
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.2) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.2) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+  }
+  
+  .geometric-bg {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233b82f6' fill-opacity='0.1' fill-rule='nonzero'%3E%3Ccircle cx='7' cy='7' r='7'/%3E%3Ccircle cx='53' cy='7' r='7'/%3E%3Ccircle cx='7' cy='53' r='7'/%3E%3Ccircle cx='53' cy='53' r='7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  
+  /* Stats Counter */
+  .stats-counter {
+    @apply text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gradient mb-2;
+  }
+  
+  /* Trust Badge */
+  .trust-badge {
+    @apply glass-card rounded-lg p-3 sm:p-4 text-center transition-all duration-300 hover:scale-105;
+  }
+  
+  /* CTA Section */
+  .cta-section {
+    @apply relative overflow-hidden rounded-2xl glass-dark text-white p-4 sm:p-6 md:p-8 lg:p-12;
+  }
+  
+  /* Navigation Glass */
+  .nav-glass {
+    @apply glass backdrop-blur-md border border-white/10;
+  }
+  
+  /* Hover Lift */
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+  }
+  
+  /* Hover Glow */
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25;
+  }
+
+  /* Responsive Title */
+  .responsive-title {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl;
+    color: #ffffff;
+  }
+  
+  /* Responsive Subtitle */
+  .responsive-subtitle {
+    @apply text-base sm:text-lg md:text-xl lg:text-2xl;
+    color: #e5e7eb;
+  }
+  
+  /* Responsive Text */
+  .responsive-text {
+    @apply text-sm sm:text-base lg:text-lg;
+    color: #d1d5db;
+  }
+
+  /* Safe Area Utilities */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .text-safe {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Touch Target */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* ============================================================
+     Anoneurx Connect — connection-flow animation utilities.
+     Respects prefers-reduced-motion (motion-reduce:animate-none).
+     ============================================================ */
+  @keyframes connect-flow {
+    0% { transform: translate(-50%, -2px) scale(0.6); opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(-50%, 34px) scale(1); opacity: 0; }
+  }
+
+  .animate-connect-flow {
+    animation: connect-flow 1.8s ease-in-out infinite;
+  }
+
+  @keyframes connect-dash {
+    to { stroke-dashoffset: -20; }
+  }
+
+  .animate-connect-dash {
+    animation: connect-dash 1.1s linear infinite;
+  }
+
+  @keyframes connect-pulse {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+
+  .animate-connect-pulse {
+    animation: connect-pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes connect-dot-pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.5); }
+    70% { box-shadow: 0 0 0 10px rgba(96, 165, 250, 0); }
+  }
+
+  .animate-connect-dot {
+    animation: connect-dot-pulse 2.4s ease-out infinite;
+  }
+
+  /* Responsive Spacing */
+  .spacing-responsive {
+    @apply space-y-4 sm:space-y-6 md:space-y-8 lg:space-y-12;
+  }
+
+  /* Responsive Gap */
+  .gap-responsive {
+    @apply gap-4 sm:gap-6 md:gap-8 lg:gap-12;
+  }
+
+  /* Responsive Grid */
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+
+  /* Responsive Grid 2 */
+  .grid-2-responsive {
+    @apply grid grid-cols-1 md:grid-cols-2;
+  }
+
+  /* Responsive Flex */
+  .flex-responsive {
+    @apply flex flex-col sm:flex-row;
+  }
+
+  /* Responsive Items */
+  .items-responsive {
+    @apply items-start sm:items-center;
+  }
+
+  /* Mobile Only */
+  .mobile-only {
+    @apply block sm:hidden;
+  }
+
+  /* Desktop Only */
+  .desktop-only {
+    @apply hidden sm:block;
+  }
+
+  /* Responsive Margin */
+  .m-responsive {
+    @apply m-2 sm:m-4 md:m-6 lg:m-8;
+  }
+
+  /* Responsive Padding */
+  .p-responsive {
+    @apply p-2 sm:p-4 md:p-6 lg:p-8;
+  }
+
+  /* Responsive Padding X */
+  .px-responsive {
+    @apply px-2 sm:px-4 md:px-6 lg:px-8;
+  }
+
+  /* Responsive Padding Y */
+  .py-responsive {
+    @apply py-2 sm:py-4 md:py-6 lg:py-8;
+  }
+
+  /* Text Clamp Utilities */
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+}
