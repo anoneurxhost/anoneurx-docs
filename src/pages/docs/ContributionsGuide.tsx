@@ -4,21 +4,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import {
-  GitPullRequest, GitMerge, Code, CheckCircle, Users,
+  GitPullRequest, Users,
   BookOpen, Shield, Trophy, Layers, Lock, BarChart3, Heart, ArrowRight
 } from "lucide-react";
 
 const fadeUp = { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } };
 
-const stats = [
-  { label: "PRs Merged", value: "2,847", icon: GitMerge, color: "text-green-400" },
-  { label: "Issues Closed", value: "4,213", icon: CheckCircle, color: "text-blue-400" },
-  { label: "Contributors", value: "1,800+", icon: Users, color: "text-blue-400" },
-  { label: "Lines of Code", value: "1.2M+", icon: Code, color: "text-amber-400" },
-];
-
 const subpages = [
-  { title: "Contributors", description: "Meet the people who build and maintain Anoneurx every day.", icon: Users, path: "/opensource/contributors", color: "from-green-500/20 to-emerald-500/20", border: "border-green-500/20" },
+  { title: "Contributors", description: "See who has contributed to each repository on GitHub.", icon: Users, path: "/opensource/contributors", color: "from-green-500/20 to-emerald-500/20", border: "border-green-500/20" },
   { title: "How to Contribute", description: "Step-by-step guide to making your first contribution.", icon: BookOpen, path: "/opensource/contributions/how-to-contribute", color: "from-blue-500/20 to-cyan-500/20", border: "border-blue-500/20" },
   { title: "Review Progress", description: "Track PR statuses and understand our review pipeline.", icon: BarChart3, path: "/opensource/contributions/review-progress", color: "from-blue-500/20 to-rose-500/20", border: "border-blue-500/20" },
   { title: "Rewards & Recognition", description: "Earn badges, swag, and exclusive perks for contributing.", icon: Trophy, path: "/opensource/contributions/rewards", color: "from-yellow-500/20 to-amber-500/20", border: "border-yellow-500/20" },
@@ -45,21 +38,6 @@ const ContributionsGuide = () => (
             <p className="text-lg text-white/60 max-w-2xl mx-auto">
               Help us build the future. Every contribution matters — from fixing typos to building features.
             </p>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ delay: 0.2, duration: 0.5 }} className="mt-12">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto">
-              {stats.map((stat) => (
-                <Card key={stat.label} className="bg-white/[0.03] backdrop-blur-2xl border-white/[0.08]">
-                  <CardContent className="p-4 text-center">
-                    <stat.icon className={`w-5 h-5 mx-auto mb-1.5 ${stat.color}`} />
-                    <p className="text-xl font-bold text-white">{stat.value}</p>
-                    <p className="text-[11px] text-white/40">{stat.label}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
           </motion.div>
         </div>
       </section>
