@@ -40,55 +40,11 @@ export const useNotifications = () => {
   return context;
 };
 
-// Default notifications for demo purposes
-const defaultNotifications: Notification[] = [
-  {
-    id: '1',
-    type: 'info',
-    title: 'New Project Assignment',
-    message: 'You have been assigned to the AI Development project for client XYZ.',
-    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
-    read: false,
-    category: 'Projects',
-    priority: 'medium'
-  },
-  {
-    id: '2',
-    type: 'warning',
-    title: 'Budget Alert',
-    message: 'Project Alpha is approaching 80% of allocated budget.',
-    timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
-    read: false,
-    category: 'Finance',
-    priority: 'high'
-  },
-  {
-    id: '3',
-    type: 'success',
-    title: 'Employee Onboarded',
-    message: 'John Doe has successfully completed onboarding process.',
-    timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
-    read: true,
-    category: 'HR',
-    priority: 'low'
-  },
-  {
-    id: '4',
-    type: 'info',
-    title: 'System Update',
-    message: 'The system will undergo scheduled maintenance tonight at 2 AM.',
-    timestamp: new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString(),
-    read: true,
-    category: 'System',
-    priority: 'medium'
-  }
-];
-
 const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 
 export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user } = useAuth();
-  const [notifications, setNotifications] = useState<Notification[]>(defaultNotifications);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(() => {
@@ -118,9 +74,9 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       });
 
       if (!response.ok) {
-        // If API not available, use default notifications
+        // The API has no notifications for this user
         if (response.status === 404) {
-          setNotifications(defaultNotifications);
+          setNotifications([]);
           return;
         }
         throw new Error('Failed to fetch notifications');
@@ -166,8 +122,6 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       }
     } catch (err) {
       console.error('Error fetching notifications:', err);
-      // Use default notifications on error
-      setNotifications(defaultNotifications);
     } finally {
       setLoading(false);
     }
